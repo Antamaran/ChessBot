@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Chess game!</title>
+    <style>
+        body {
+            background: #222;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .menu {
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        .menu button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background: #444;
+            color: white;
+        }
+
+        .menu button:hover {
+            background: #666;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(8, 60px);
+            grid-template-rows: repeat(8, 60px);
+            border: 2px solid #555;
+        }
+
+        .square {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+        }
+
+        .white { background: #f0d9b5; }
+        .black { background: #b58863; }
+
+        .piece {
+            background: transparent;
+            font-size: 42px;
+            line-height: 1;
+            user-select: none;
+        }
+
+        .square.legal {
+            outline: 3px solid rgba(0, 255, 0, 0.7);
+            outline-offset: -3px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="menu">
+        <button id="vsPlayer">Play vs Player</button>
+        <button id="vsRandomBot">Play vs Random Bot</button>
+        <button id="vsMiniMaxBot">Play vs Minimax Bot</button>
+    </div>
+
+    <div class="board"></div>
+
+    <script type="module" src="main.js"></script>
+</body>
+</html>
